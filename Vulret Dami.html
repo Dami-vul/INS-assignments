@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulret Dami - INS205 Assessment</title>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a6cf7, #2c3e9e);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        section {
+            padding: 50px 60px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #2c3e9e;
+            border-bottom: 3px solid #4a6cf7;
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+
+        #send-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        #send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 20px 10px; }
+            section { padding: 40px 30px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Vulret Dami</h1>
+            <p class="subtitle">Computer Science Student | University of Jos</p>
+        </header>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p><strong>Full Name:</strong> Vulret Dami</p>
+            <p><strong>Department:</strong> Computer Science</p>
+            <p><strong>Matriculation Number:</strong> UJ/2024/NS/0359</p>
+            <p><strong>Level:</strong> 200 Level</p>
+            <p><strong>University:</strong> University of Jos</p>
+            <p>I'm a front end web developer.</p>
+        </section>
+
+        <section id="purpose">
+            <h2>About This Page</h2>
+            <p>This is a simple static personal webpage built using only HTML and CSS for the <strong>INS205 - Assessment</strong>.</p>
+            <p>The purpose of this page is to give the task given to us to execute.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <p>Feel free to reach out via email:</p>
+            <a href="mailto:yourmatric@unijos.edu.ng" id="send-btn">Send Email</a>
+            <p style="margin-top: 20px; font-size: 0.95rem; color: #666;">
+                <em>Clicking the button above will open your default email client.</em>
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+        const matric = "UJ/2023/NS/0456"; 
+
+        /* CHANGE NOTHING BEYOND THIS POINT */
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        const normalised = matric.trim().toUpperCase();
+        const hue = hashString(normalised) % 360;
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+</body>
+</html>
